@@ -2,8 +2,8 @@ from fastapi import FastAPI
 from my_env_v4.env import MyEnvV4Env, MyEnvV4Action
 
 app = FastAPI()
-env = None
 
+env = None
 
 @app.on_event("startup")
 async def startup():
@@ -11,21 +11,32 @@ async def startup():
     env = await MyEnvV4Env.from_docker_image()
 
 
+@app.get("/")
+def home():
+    return {
+        "status": "running",
+        "message": "Study Planner OpenEnv is live"
+    }
+
+
 @app.post("/reset")
 async def reset():
-    res = await env.reset()
+    result = await env.reset()
+
     return {
-        "observation": res.observation.dict(),
-        "reward": res.reward,
-        "done": res.done
+        "observation": result.observation.dict(),
+        "reward": result.reward,
+        "done": result.done
     }
 
 
 @app.post("/step")
 async def step(action: dict):
-    res = await env.step(MyEnvV4Action(message=str(action)))
+    # Convert dict → string → parsed inside Action
+    result = await env.step(MyEnvV4Action(message=str(action)))
+
     return {
-        "observation": res.observation.dict(),
-        "reward": res.reward,
-        "done": res.done
+        "observation": result.observation.dict(),
+        "reward": result.reward,
+        "done": result.done
     }
