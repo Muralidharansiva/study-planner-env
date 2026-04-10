@@ -1,0 +1,10 @@
+name: study-planner-env
+description: AI Study Planner Environment
+version: 1.0
+
+tasks:
+  - name: easy
+  - name: medium
+  - name: hard
+
+entrypoint: my_env_v4.env:MyEnvV4Env
