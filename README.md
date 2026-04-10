@@ -1,12 +1,24 @@
+---
+title: Study Planner Env
+emoji: 📚
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_file: inference.py
+pinned: false
+---
+
 # AI Study Planner OpenEnv
 
-Simulates a student study planning environment.
+This environment simulates a student study planning system where an AI agent allocates study time across subjects.
 
 ## Tasks
-- Easy: Valid plan
-- Medium: Coverage optimization
-- Hard: Exam readiness
+
+- Easy: Valid daily study plan  
+- Medium: Optimize study coverage  
+- Hard: Maximize exam readiness  
 
 ## Run
-docker build -t study-env .
+
+docker build -t study-env .  
 docker run study-env
